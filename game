@@ -1,0 +1,46 @@
+import random
+
+def hangman():
+    # Predefined list of 5 words
+    words = ["apple", "table", "chair", "house", "plant"]
+    word = random.choice(words)
+
+    guessed = ["_"] * len(word)   # underscores for each letter
+    attempts = 6                  # limit incorrect guesses
+    guessed_letters = []          # track letters already guessed
+
+    print("Welcome to Hangman!")
+    print(" ".join(guessed))
+
+    while attempts > 0 and "_" in guessed:
+        guess = input("Guess a letter: ").lower()
+
+        # Validate input
+        if len(guess) != 1 or not guess.isalpha():
+            print("Please enter a single letter.")
+            continue
+
+        if guess in guessed_letters:
+            print("You already guessed that letter.")
+            continue
+
+        guessed_letters.append(guess)
+
+        if guess in word:
+            for i, letter in enumerate(word):
+                if letter == guess:
+                    guessed[i] = guess
+            print("Correct!")
+        else:
+            attempts -= 1
+            print(f"Wrong! Attempts left: {attempts}")
+
+        print(" ".join(guessed))
+
+    if "_" not in guessed:
+        print("Congratulations! You guessed the word:", word)
+    else:
+        print("Game over! The word was:", word)
+
+# Run the game
+hangman()
